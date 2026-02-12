@@ -1,0 +1,49 @@
+{% extends 'coffees/base.html' %}
+{% load discount_tags %}
+
+{% block content %}
+<section class="hero-hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <h1 class="shine">Taste the art of coffee</h1>
+      <p class="sub">Premium blends, ethically sourced and roasted to perfection — crafted for real moments.</p>
+
+      <div class="demo-card">
+        <form method="get" class="demo-form" aria-label="Discount demo">
+          <div class="fields">
+            <div class="field">
+              <label>Price</label>
+              <input name="price" inputmode="numeric" pattern="[0-9.]*" placeholder="200" value="{{ price|default:'' }}">
+            </div>
+            <div class="field">
+              <label>Discount %</label>
+              <input name="percent" inputmode="numeric" pattern="[0-9.]*" placeholder="20" value="{{ percent|default:'' }}">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Calculate</button>
+            <button type="reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+
+        {% if discount_amount is not None and final_price is not None %}
+        <div class="demo-result">
+          <div class="r">Discount: <strong>{{ discount_amount|currency }}</strong></div>
+          <div class="r">Final price: <strong class="highlight">{{ final_price|currency }}</strong></div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero-gallery">
+      <div class="grid">
+        {% for coffee in coffees %}
+          {% include 'coffees/product_card.html' with coffee=coffee %}
+        {% empty %}
+          <div class="empty">No products yet — add via admin.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

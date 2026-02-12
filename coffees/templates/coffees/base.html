@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Coffee — Premium Templates</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'coffees/css/style.css' %}">
+  </head>
+  <body>
+    <div class="page-wrap">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand" href="/">Coffee<span class="accent">Studio</span></a>
+          <nav class="nav">
+            <a href="/">Home</a>
+            <a href="{% url 'coffee_list' %}">My Coffees</a>
+            <a href="/admin/">Admin</a>
+            <a href="/jwt_url/template-demo/">Demo</a>
+          </nav>
+          <button class="nav-cta">Order</button>
+        </div>
+      </header>
+
+      <main class="container">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="f-left">© {{ now|date:"Y" }} Coffee Studio — Crafted with care</div>
+          <div class="f-right">Follow us: <span class="social"></span> <span class="social">★</span></div>
+        </div>
+      </footer>
+    </div>
+    <script>
+      // small interaction for header CTA
+      document.addEventListener('click', function(e){
+        if(e.target && e.target.classList && e.target.classList.contains('nav-cta')){
+          alert('Demo order flow — use admin to add real items.');
+        }
+      });
+    </script>
+  </body>
+</html>

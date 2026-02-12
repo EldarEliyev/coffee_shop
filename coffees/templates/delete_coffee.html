@@ -1,0 +1,11 @@
+{% extends 'coffees/base.html' %}
+
+{% block content %}
+  <h2>Delete Coffee</h2>
+  <p>Are you sure you want to delete <strong>{{ coffee.name }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn" type="submit">Yes, delete</button>
+    <a href="{% url 'coffee_list' %}">Cancel</a>
+  </form>
+{% endblock %}

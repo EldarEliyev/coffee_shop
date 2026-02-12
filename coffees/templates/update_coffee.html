@@ -1,0 +1,21 @@
+{% extends 'coffees/base.html' %}
+
+{% block content %}
+  <h2>Edit Coffee</h2>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        <div class="form-row">
+          <label>{{ field.label_tag }}{{ field.errors }}</label>
+          {{ field }}
+        </div>
+      {% endfor %}
+    </div>
+    <p>
+      <button class="btn" type="submit">Update</button>
+      <a href="{% url 'coffee_list' %}">Cancel</a>
+    </p>
+  </form>
+{% endblock %}

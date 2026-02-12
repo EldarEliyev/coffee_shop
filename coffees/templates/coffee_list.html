@@ -1,0 +1,45 @@
+{% extends 'coffees/base.html' %}
+{% load discount_tags %}
+
+{% block content %}
+  <div class="page-head">
+    <h2>All Coffees</h2>
+    <p class="lead">Manage your coffee list — add, edit or delete items.</p>
+    <p><a class="btn" href="{% url 'add_coffee' %}">Add Coffee</a></p>
+  </div>
+
+  <div class="cards">
+    {% for coffee in coffees %}
+      <article class="product-card">
+        <div class="media">
+          {% if coffee.image %}
+            <img src="{{ coffee.image.url }}" alt="{{ coffee.name }}">
+          {% else %}
+            <div class="placeholder">No Image</div>
+          {% endif %}
+        </div>
+        <div class="meta">
+          <h3><a href="{% url 'coffee_detail' coffee.id %}">{{ coffee.name }}</a></h3>
+          <p class="cat">{{ coffee.category }} • {{ coffee.size_type }}</p>
+          <p class="price">
+            {% if coffee.discount and coffee.discount > 0 %}
+              <span class="old">{{ coffee.price|currency }}</span>
+              <span class="new">{{ coffee.calculate_discount_price|currency }}</span>
+              <small class="pct">-{{ coffee.discount }}%</small>
+            {% else %}
+              <span class="new">{{ coffee.price|currency }}</span>
+            {% endif %}
+          </p>
+
+          <p style="margin-top:8px">
+            <a href="{% url 'update_coffee' coffee.id %}">Edit</a> ·
+            <a href="{% url 'delete_coffee' coffee.id %}">Delete</a>
+          </p>
+        </div>
+      </article>
+    {% empty %}
+      <p>No coffees yet. Use the Add button to create one.</p>
+    {% endfor %}
+  </div>
+
+{% endblock %}

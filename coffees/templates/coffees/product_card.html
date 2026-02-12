@@ -1,0 +1,30 @@
+{% load static %}
+{% load discount_tags %}
+<article class="product-card animated-card">
+  <figure class="pc-media">
+    {% if coffee.image %}
+      <img src="{{ coffee.image.url }}" alt="{{ coffee.name }}" loading="lazy">
+    {% else %}
+      <div class="pc-placeholder">No Image</div>
+    {% endif %}
+    {% if coffee.discount and coffee.discount > 0 %}
+      <div class="badge">-{{ coffee.discount }}%</div>
+    {% endif %}
+  </figure>
+
+  <div class="pc-body">
+    <h3 class="pc-title">{{ coffee.name }}</h3>
+    <p class="pc-sub">{{ coffee.category }} · {{ coffee.size_type }}</p>
+    <div class="pc-row">
+      <div class="pc-price">
+        {% if coffee.discount and coffee.discount > 0 %}
+          <span class="old">{{ coffee.price|currency }}</span>
+          <span class="new">{{ coffee.calculate_discount_price|currency }}</span>
+        {% else %}
+          <span class="new">{{ coffee.price|currency }}</span>
+        {% endif %}
+      </div>
+      <a class="pc-action" href="{% url 'coffee_detail' coffee.id %}">View</a>
+    </div>
+  </div>
+</article>
